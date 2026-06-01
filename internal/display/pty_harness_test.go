@@ -43,6 +43,7 @@ const (
 	promptEnvVar       = "READLINE_PTY_PROMPT"
 	prefillEnvVar      = "READLINE_PTY_PREFILL"
 	noProbeEnvVar      = "READLINE_PTY_NOPROBE"
+	multilineEnvVar    = "READLINE_PTY_MULTILINE"
 	hintProviderEnvVar = "READLINE_PTY_HINTPROVIDER"
 	transientEnvVar    = "READLINE_PTY_TRANSIENT"
 	asyncMSEnvVar      = "READLINE_PTY_ASYNC_MS"
@@ -73,9 +74,35 @@ func runPTYChild() {
 	}
 
 	rl := readline.NewShell()
+	rl.Config.Set("input-meta", true)
+	rl.Config.Set("output-meta", true)
+	rl.Config.Set("convert-meta", false)
+	rl.Config.Set("enable-bracketed-paste", true)
 
 	if os.Getenv(noProbeEnvVar) == "1" {
 		rl.Config.Set("cursor-position-probe", false)
+	}
+
+	if os.Getenv(multilineEnvVar) == "1" {
+		rl.Config.Set("multiline-column", false)
+		rl.Config.Set("multiline-column-numbered", false)
+		rl.Config.Set("multiline-column-custom", "")
+		rl.Prompt.Secondary(func() string { return "| " })
+		rl.AcceptMultiline = func(line []rune) bool {
+			var balance int
+			for _, r := range line {
+				switch r {
+				case '{':
+					balance++
+				case '}':
+					if balance > 0 {
+						balance--
+					}
+				}
+			}
+
+			return balance == 0
+		}
 	}
 
 	// Register a passive hint provider that echoes the current line, so tests
@@ -202,6 +229,9 @@ type consoleConfig struct {
 	prefill int
 	// noProbe disables the shell's cursor-position probing in the child.
 	noProbe bool
+	// multiline turns on a simple brace-balanced multiline acceptance mode and
+	// a secondary prompt, so PTY tests can exercise multiline render behavior.
+	multiline bool
 	// hintProvider registers a passive hint provider in the child that echoes
 	// the current line as "HINT:<line>".
 	hintProvider bool
@@ -254,6 +284,10 @@ func startConsole(t *testing.T, cfg consoleConfig) *console {
 
 	if cfg.noProbe {
 		cmd.Env = append(cmd.Env, noProbeEnvVar+"=1")
+	}
+
+	if cfg.multiline {
+		cmd.Env = append(cmd.Env, multilineEnvVar+"=1")
 	}
 
 	if cfg.hintProvider {

@@ -192,3 +192,86 @@ func TestRenderWithCursorProbeDisabled(t *testing.T) {
 		t.Fatalf("row 0 misaligned with probing disabled:\n  got:  %q\n  want: %q", row0, want)
 	}
 }
+
+func TestBracketedPasteMultilineVisibility(t *testing.T) {
+	c := startConsole(t, consoleConfig{
+		prompt:    "> ",
+		cols:      80,
+		rows:      24,
+		noProbe:   true,
+		multiline: true,
+	})
+	c.waitForScreen("> ")
+
+	c.send("\x1b[200~função teste(literal $nome){\n\tescreva($nome);\n}\x1b[201~")
+	c.waitForScreen("}")
+	screen := c.screen()
+
+	for _, want := range []string{
+		"> função teste(literal $nome){",
+		"escreva($nome);",
+		"}",
+	} {
+		if !strings.Contains(screen, want) {
+			c.send("\r")
+			accepted := c.waitForScreen("[LINE:")
+			t.Fatalf("expected multiline paste to remain visible on screen, missing %q:\nscreen:\n%s\naccepted:\n%s", want, screen, accepted)
+		}
+	}
+}
+
+func TestBracketedPasteMultilineVisibilityASCII(t *testing.T) {
+	c := startConsole(t, consoleConfig{
+		prompt:    "> ",
+		cols:      80,
+		rows:      24,
+		noProbe:   true,
+		multiline: true,
+	})
+	c.waitForScreen("> ")
+
+	c.send("\x1b[200~funcao teste(literal $nome){\n\tescreva($nome);\n}\x1b[201~")
+	screen := c.waitUntil(func(s string) bool {
+		return strings.Contains(s, "funcao teste(literal $nome){") &&
+			strings.Contains(s, "escreva($nome);") &&
+			strings.Contains(s, "}")
+	})
+
+	for _, want := range []string{
+		"> funcao teste(literal $nome){",
+		"escreva($nome);",
+		"}",
+	} {
+		if !strings.Contains(screen, want) {
+			t.Fatalf("expected ascii multiline paste to remain visible on screen, missing %q:\n%s", want, screen)
+		}
+	}
+}
+
+func TestRawMultilinePasteVisibility(t *testing.T) {
+	c := startConsole(t, consoleConfig{
+		prompt:    "> ",
+		cols:      80,
+		rows:      24,
+		noProbe:   true,
+		multiline: true,
+	})
+	c.waitForScreen("> ")
+
+	c.send("função teste(literal $nome){\n\tescreva($nome);\n}")
+	screen := c.waitUntil(func(s string) bool {
+		return strings.Contains(s, "função teste(literal $nome){") &&
+			strings.Contains(s, "escreva($nome);") &&
+			strings.Contains(s, "}")
+	})
+
+	for _, want := range []string{
+		"> função teste(literal $nome){",
+		"escreva($nome);",
+		"}",
+	} {
+		if !strings.Contains(screen, want) {
+			t.Fatalf("expected raw multiline input to remain visible on screen, missing %q:\n%s", want, screen)
+		}
+	}
+}

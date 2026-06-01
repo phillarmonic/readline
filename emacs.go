@@ -475,8 +475,18 @@ func (rl *Shell) bracketedPasteBegin() {
 	}
 
 	if len(sequence) > 6 {
-		rl.cursor.InsertAt([]rune(string(sequence[:len(sequence)-6]))...)
+		rl.cursor.InsertAt(normalizeBracketedPastePayload(sequence[:len(sequence)-6])...)
 	}
+}
+
+func normalizeBracketedPastePayload(payload []byte) []rune {
+	if len(payload) == 0 {
+		return nil
+	}
+
+	text := strings.ReplaceAll(string(payload), "\r\n", "\n")
+	text = strings.ReplaceAll(text, "\r", "\n")
+	return []rune(text)
 }
 
 // Drag the character before point forward over the character
