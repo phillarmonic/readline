@@ -2,6 +2,7 @@ package readline
 
 import (
 	"fmt"
+	"strings"
 
 	"github.com/reeflective/readline/inputrc"
 	"github.com/reeflective/readline/internal/completion"
@@ -175,4 +176,20 @@ func (rl *Shell) PrintTransientf(msg string, args ...any) (n int, err error) {
 	rl.Display.Refresh()
 
 	return
+}
+
+// PrintAcceptedf prints a formatted string at the current terminal position
+// after a line has already been accepted and returned by Readline.
+// Unlike Printf, it does not redisplay the prompt or input line; callers
+// should use it for command output emitted before the next Readline() call.
+// A trailing newline is always appended.
+func (rl *Shell) PrintAcceptedf(msg string, args ...any) (n int, err error) {
+	formatted := fmt.Sprintf(msg, args...)
+	formatted = strings.ReplaceAll(formatted, "\r\n", "\n")
+	formatted = strings.ReplaceAll(formatted, "\n", term.NewlineReturn)
+	if !strings.HasSuffix(formatted, term.NewlineReturn) {
+		formatted += term.NewlineReturn
+	}
+
+	return fmt.Print(formatted)
 }

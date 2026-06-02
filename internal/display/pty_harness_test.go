@@ -49,6 +49,9 @@ const (
 	asyncMSEnvVar      = "READLINE_PTY_ASYNC_MS"
 	asyncCompEnvVar    = "READLINE_PTY_ASYNCCOMP"
 	autocompleteEnvVar = "READLINE_PTY_AUTOCOMPLETE"
+	postPrintfEnvVar   = "READLINE_PTY_POSTPRINTF"
+	postAcceptedEnvVar = "READLINE_PTY_POSTACCEPTED"
+	secondReadEnvVar   = "READLINE_PTY_SECOND_READ"
 )
 
 // TestMain lets this test binary double as the process-under-test: when the
@@ -198,6 +201,27 @@ func runPTYChild() {
 		os.Exit(0)
 	}
 
+	if msg := os.Getenv(postPrintfEnvVar); msg != "" {
+		_, _ = rl.Printf("%s", strings.ReplaceAll(msg, `\n`, "\n"))
+		time.Sleep(150 * time.Millisecond)
+	}
+
+	if msg := os.Getenv(postAcceptedEnvVar); msg != "" {
+		_, _ = rl.PrintAcceptedf("%s", strings.ReplaceAll(msg, `\n`, "\n"))
+		time.Sleep(150 * time.Millisecond)
+	}
+
+	if os.Getenv(secondReadEnvVar) == "1" {
+		line, err = rl.Readline()
+		if err != nil {
+			fmt.Fprintf(os.Stdout, "\r\n[ERR2:%s]\r\n", err)
+			os.Exit(0)
+		}
+
+		fmt.Fprintf(os.Stdout, "\r\n[LINE2:%s]\r\n", line)
+		os.Exit(0)
+	}
+
 	fmt.Fprintf(os.Stdout, "\r\n[LINE:%s]\r\n", line)
 	os.Exit(0)
 }
@@ -255,6 +279,16 @@ type consoleConfig struct {
 	// autocomplete turns on as-you-type autocompletion with a static completer
 	// (several values + a usage hint), to exercise the hint+menu redraw path.
 	autocomplete bool
+	// postPrintf, if non-empty, calls rl.Printf(msg) after Readline() returns
+	// and before the child exits, to exercise caller-side logging below the line.
+	postPrintf string
+	// postAccepted, if non-empty, calls rl.PrintAcceptedf(msg) after Readline()
+	// returns and before the child exits, to exercise caller-side output
+	// without a readline redisplay.
+	postAccepted string
+	// secondRead asks the child to perform a second Readline() after any
+	// postAccepted/postPrintf output, so tests can assert on the next prompt.
+	secondRead bool
 	// probeReply, if non-nil, computes the DSR reply for an "ESC[6n" query,
 	// letting tests simulate a terminal that reports a wrong cursor position.
 	probeReply func(vt10x.Cursor) string
@@ -308,6 +342,18 @@ func startConsole(t *testing.T, cfg consoleConfig) *console {
 
 	if cfg.autocomplete {
 		cmd.Env = append(cmd.Env, autocompleteEnvVar+"=1")
+	}
+
+	if cfg.postPrintf != "" {
+		cmd.Env = append(cmd.Env, postPrintfEnvVar+"="+cfg.postPrintf)
+	}
+
+	if cfg.postAccepted != "" {
+		cmd.Env = append(cmd.Env, postAcceptedEnvVar+"="+cfg.postAccepted)
+	}
+
+	if cfg.secondRead {
+		cmd.Env = append(cmd.Env, secondReadEnvVar+"=1")
 	}
 
 	if cfg.asyncRepeat > 0 {
