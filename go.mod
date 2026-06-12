@@ -1,4 +1,4 @@
-module github.com/phillarmonic/readline
+module github.com/reeflective/readline
 
 go 1.25.0
 
