@@ -4,10 +4,10 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/reeflective/readline/internal/color"
-	"github.com/reeflective/readline/internal/core"
-	"github.com/reeflective/readline/internal/strutil"
-	"github.com/reeflective/readline/internal/term"
+	"github.com/phillarmonic/readline/internal/color"
+	"github.com/phillarmonic/readline/internal/core"
+	"github.com/phillarmonic/readline/internal/strutil"
+	"github.com/phillarmonic/readline/internal/term"
 )
 
 // Hint is in charge of printing the usage messages below the input line.

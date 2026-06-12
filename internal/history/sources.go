@@ -6,11 +6,11 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/reeflective/readline/inputrc"
-	"github.com/reeflective/readline/internal/color"
-	"github.com/reeflective/readline/internal/completion"
-	"github.com/reeflective/readline/internal/core"
-	"github.com/reeflective/readline/internal/ui"
+	"github.com/phillarmonic/readline/inputrc"
+	"github.com/phillarmonic/readline/internal/color"
+	"github.com/phillarmonic/readline/internal/completion"
+	"github.com/phillarmonic/readline/internal/core"
+	"github.com/phillarmonic/readline/internal/ui"
 )
 
 // Sources manages and serves all history sources for the current shell.

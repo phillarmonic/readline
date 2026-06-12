@@ -5,7 +5,7 @@ import (
 	"io"
 	"testing"
 
-	"github.com/reeflective/readline/inputrc"
+	"github.com/phillarmonic/readline/inputrc"
 )
 
 // errReadFailed is a static stand-in for a non-EOF input failure in tests.

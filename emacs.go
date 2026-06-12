@@ -10,13 +10,13 @@ import (
 
 	"github.com/rivo/uniseg"
 
-	"github.com/reeflective/readline/inputrc"
-	"github.com/reeflective/readline/internal/color"
-	"github.com/reeflective/readline/internal/completion"
-	"github.com/reeflective/readline/internal/core"
-	"github.com/reeflective/readline/internal/keymap"
-	"github.com/reeflective/readline/internal/strutil"
-	"github.com/reeflective/readline/internal/term"
+	"github.com/phillarmonic/readline/inputrc"
+	"github.com/phillarmonic/readline/internal/color"
+	"github.com/phillarmonic/readline/internal/completion"
+	"github.com/phillarmonic/readline/internal/core"
+	"github.com/phillarmonic/readline/internal/keymap"
+	"github.com/phillarmonic/readline/internal/strutil"
+	"github.com/phillarmonic/readline/internal/term"
 )
 
 // standardCommands returns all standard/emacs commands.

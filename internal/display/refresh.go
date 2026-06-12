@@ -4,12 +4,12 @@ import (
 	"fmt"
 	"strconv"
 
-	"github.com/reeflective/readline/internal/color"
-	"github.com/reeflective/readline/internal/completion"
-	"github.com/reeflective/readline/internal/core"
-	"github.com/reeflective/readline/internal/strutil"
-	"github.com/reeflective/readline/internal/term"
-	"github.com/reeflective/readline/internal/ui"
+	"github.com/phillarmonic/readline/internal/color"
+	"github.com/phillarmonic/readline/internal/completion"
+	"github.com/phillarmonic/readline/internal/core"
+	"github.com/phillarmonic/readline/internal/strutil"
+	"github.com/phillarmonic/readline/internal/term"
+	"github.com/phillarmonic/readline/internal/ui"
 )
 
 // Refresh recomputes and redisplays the entire readline interface, except

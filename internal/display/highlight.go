@@ -7,8 +7,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/reeflective/readline/internal/color"
-	"github.com/reeflective/readline/internal/core"
+	"github.com/phillarmonic/readline/internal/color"
+	"github.com/phillarmonic/readline/internal/core"
 )
 
 // ansiEscapeRegex matches SGR color escape sequences embedded in a line. It is

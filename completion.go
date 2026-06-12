@@ -3,10 +3,10 @@ package readline
 import (
 	"fmt"
 
-	"github.com/reeflective/readline/internal/color"
-	"github.com/reeflective/readline/internal/completion"
-	"github.com/reeflective/readline/internal/history"
-	"github.com/reeflective/readline/internal/keymap"
+	"github.com/phillarmonic/readline/internal/color"
+	"github.com/phillarmonic/readline/internal/completion"
+	"github.com/phillarmonic/readline/internal/history"
+	"github.com/phillarmonic/readline/internal/keymap"
 )
 
 func (rl *Shell) completionCommands() commands {

@@ -1,8 +1,8 @@
 package core
 
 import (
-	"github.com/reeflective/readline/inputrc"
-	"github.com/reeflective/readline/internal/strutil"
+	"github.com/phillarmonic/readline/inputrc"
+	"github.com/phillarmonic/readline/internal/strutil"
 )
 
 // Cursor is the cursor position in the current line buffer.

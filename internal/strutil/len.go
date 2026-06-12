@@ -5,8 +5,8 @@ import (
 
 	"github.com/rivo/uniseg"
 
-	"github.com/reeflective/readline/internal/color"
-	"github.com/reeflective/readline/internal/term"
+	"github.com/phillarmonic/readline/internal/color"
+	"github.com/phillarmonic/readline/internal/term"
 )
 
 // FormatTabs replaces all '\t' occurrences in a string with 6 spaces each.

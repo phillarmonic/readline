@@ -3,9 +3,9 @@ package readline
 import (
 	"unicode"
 
-	"github.com/reeflective/readline/inputrc"
-	"github.com/reeflective/readline/internal/keymap"
-	"github.com/reeflective/readline/internal/strutil"
+	"github.com/phillarmonic/readline/inputrc"
+	"github.com/phillarmonic/readline/internal/keymap"
+	"github.com/phillarmonic/readline/internal/strutil"
 )
 
 // commands maps widget names to their implementation.

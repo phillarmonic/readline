@@ -9,8 +9,8 @@ import (
 
 	"github.com/rivo/uniseg"
 
-	"github.com/reeflective/readline/inputrc"
-	"github.com/reeflective/readline/internal/strutil"
+	"github.com/phillarmonic/readline/inputrc"
+	"github.com/phillarmonic/readline/internal/strutil"
 )
 
 const (

@@ -5,7 +5,7 @@ import (
 	"os/user"
 	"strings"
 
-	"github.com/reeflective/readline/inputrc"
+	"github.com/phillarmonic/readline/inputrc"
 )
 
 func Example() {

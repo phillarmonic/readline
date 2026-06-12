@@ -3,9 +3,9 @@ package completion
 import (
 	"unicode"
 
-	"github.com/reeflective/readline/inputrc"
-	"github.com/reeflective/readline/internal/core"
-	"github.com/reeflective/readline/internal/keymap"
+	"github.com/phillarmonic/readline/inputrc"
+	"github.com/phillarmonic/readline/internal/core"
+	"github.com/phillarmonic/readline/internal/keymap"
 )
 
 // UpdateInserted should be called only once in between the two shell keymaps

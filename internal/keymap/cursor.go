@@ -3,7 +3,7 @@ package keymap
 import (
 	"strings"
 
-	"github.com/reeflective/readline/internal/term"
+	"github.com/phillarmonic/readline/internal/term"
 )
 
 // CursorStyle is the style of the cursor

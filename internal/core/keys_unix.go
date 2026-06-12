@@ -10,7 +10,7 @@ import (
 
 	"golang.org/x/sys/unix"
 
-	"github.com/reeflective/readline/internal/term"
+	"github.com/phillarmonic/readline/internal/term"
 )
 
 // GetCursorPos returns the current cursor position in the terminal.

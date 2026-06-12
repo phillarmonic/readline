@@ -6,7 +6,7 @@ package core
 import (
 	"unsafe"
 
-	"github.com/reeflective/readline/inputrc"
+	"github.com/phillarmonic/readline/inputrc"
 )
 
 // Windows-specific special key codes.

@@ -35,7 +35,7 @@ import (
 	"github.com/creack/pty"
 	"github.com/hinshun/vt10x"
 
-	"github.com/reeflective/readline"
+	"github.com/phillarmonic/readline"
 )
 
 const (

@@ -8,8 +8,8 @@ import (
 	"sync"
 	"unicode"
 
-	"github.com/reeflective/readline/internal/color"
-	"github.com/reeflective/readline/internal/completion"
+	"github.com/phillarmonic/readline/internal/color"
+	"github.com/phillarmonic/readline/internal/completion"
 )
 
 var (

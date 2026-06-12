@@ -3,9 +3,9 @@ package completion
 import (
 	"regexp"
 
-	"github.com/reeflective/readline/internal/color"
-	"github.com/reeflective/readline/internal/core"
-	"github.com/reeflective/readline/internal/keymap"
+	"github.com/phillarmonic/readline/internal/color"
+	"github.com/phillarmonic/readline/internal/core"
+	"github.com/phillarmonic/readline/internal/keymap"
 )
 
 // IsearchStart starts incremental search (fuzzy-finding)

@@ -4,9 +4,9 @@ import (
 	"regexp"
 	"unicode"
 
-	"github.com/reeflective/readline/inputrc"
-	"github.com/reeflective/readline/internal/color"
-	"github.com/reeflective/readline/internal/strutil"
+	"github.com/phillarmonic/readline/inputrc"
+	"github.com/phillarmonic/readline/internal/color"
+	"github.com/phillarmonic/readline/internal/strutil"
 )
 
 // Selection contains all regions of an input line that are currently selected/marked

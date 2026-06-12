@@ -7,7 +7,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/reeflective/readline/inputrc"
+	"github.com/phillarmonic/readline/inputrc"
 )
 
 // readline global options specific to this library.

@@ -3,9 +3,9 @@ package keymap
 import (
 	"testing"
 
-	"github.com/reeflective/readline/inputrc"
-	"github.com/reeflective/readline/internal/core"
-	"github.com/reeflective/readline/internal/strutil"
+	"github.com/phillarmonic/readline/inputrc"
+	"github.com/phillarmonic/readline/internal/core"
+	"github.com/phillarmonic/readline/internal/strutil"
 )
 
 // builtinBindMaps returns every keymap exactly as the dispatcher sees it after

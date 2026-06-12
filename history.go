@@ -3,9 +3,9 @@ package readline
 import (
 	"strings"
 
-	"github.com/reeflective/readline/inputrc"
-	"github.com/reeflective/readline/internal/history"
-	"github.com/reeflective/readline/internal/strutil"
+	"github.com/phillarmonic/readline/inputrc"
+	"github.com/phillarmonic/readline/internal/history"
+	"github.com/phillarmonic/readline/internal/strutil"
 )
 
 //

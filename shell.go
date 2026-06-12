@@ -4,16 +4,16 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/reeflective/readline/inputrc"
-	"github.com/reeflective/readline/internal/completion"
-	"github.com/reeflective/readline/internal/core"
-	"github.com/reeflective/readline/internal/display"
-	"github.com/reeflective/readline/internal/editor"
-	"github.com/reeflective/readline/internal/history"
-	"github.com/reeflective/readline/internal/keymap"
-	"github.com/reeflective/readline/internal/macro"
-	"github.com/reeflective/readline/internal/term"
-	"github.com/reeflective/readline/internal/ui"
+	"github.com/phillarmonic/readline/inputrc"
+	"github.com/phillarmonic/readline/internal/completion"
+	"github.com/phillarmonic/readline/internal/core"
+	"github.com/phillarmonic/readline/internal/display"
+	"github.com/phillarmonic/readline/internal/editor"
+	"github.com/phillarmonic/readline/internal/history"
+	"github.com/phillarmonic/readline/internal/keymap"
+	"github.com/phillarmonic/readline/internal/macro"
+	"github.com/phillarmonic/readline/internal/term"
+	"github.com/phillarmonic/readline/internal/ui"
 )
 
 // Shell is the main readline shell instance. It contains all the readline state

@@ -1,8 +1,8 @@
 package history
 
 import (
-	"github.com/reeflective/readline/inputrc"
-	"github.com/reeflective/readline/internal/core"
+	"github.com/phillarmonic/readline/inputrc"
+	"github.com/phillarmonic/readline/internal/core"
 )
 
 // lineHistory contains all state changes for a given input line,

@@ -10,7 +10,7 @@ import (
 	"syscall"
 	"unsafe"
 
-	"github.com/reeflective/readline/internal/term"
+	"github.com/phillarmonic/readline/internal/term"
 )
 
 var (

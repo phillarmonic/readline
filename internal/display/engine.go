@@ -3,14 +3,14 @@ package display
 import (
 	"regexp"
 
-	"github.com/reeflective/readline/inputrc"
-	"github.com/reeflective/readline/internal/color"
-	"github.com/reeflective/readline/internal/completion"
-	"github.com/reeflective/readline/internal/core"
-	"github.com/reeflective/readline/internal/history"
-	"github.com/reeflective/readline/internal/strutil"
-	"github.com/reeflective/readline/internal/term"
-	"github.com/reeflective/readline/internal/ui"
+	"github.com/phillarmonic/readline/inputrc"
+	"github.com/phillarmonic/readline/internal/color"
+	"github.com/phillarmonic/readline/internal/completion"
+	"github.com/phillarmonic/readline/internal/core"
+	"github.com/phillarmonic/readline/internal/history"
+	"github.com/phillarmonic/readline/internal/strutil"
+	"github.com/phillarmonic/readline/internal/term"
+	"github.com/phillarmonic/readline/internal/ui"
 )
 
 var (

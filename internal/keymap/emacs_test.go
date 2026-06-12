@@ -3,8 +3,8 @@ package keymap
 import (
 	"testing"
 
-	"github.com/reeflective/readline/inputrc"
-	"github.com/reeflective/readline/internal/core"
+	"github.com/phillarmonic/readline/inputrc"
+	"github.com/phillarmonic/readline/internal/core"
 )
 
 // TestEmacsBackspaceDeletesChar guards the \C-h binding: on many terminals

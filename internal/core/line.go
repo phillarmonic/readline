@@ -6,10 +6,10 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/reeflective/readline/inputrc"
-	"github.com/reeflective/readline/internal/color"
-	"github.com/reeflective/readline/internal/strutil"
-	"github.com/reeflective/readline/internal/term"
+	"github.com/phillarmonic/readline/inputrc"
+	"github.com/phillarmonic/readline/internal/color"
+	"github.com/phillarmonic/readline/internal/strutil"
+	"github.com/phillarmonic/readline/internal/term"
 )
 
 // Tokenizer is a method used by a (line) type to split itself according to
